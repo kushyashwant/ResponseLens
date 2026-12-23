@@ -1,0 +1,9 @@
+{
+  "number": "2024-017",
+  "customer": "Acme Ltd",
+  "items": [
+    {"desc": "Widget", "qty": 3, "unit_price": "19.99"},
+    {"desc": "Setup fee", "qty": 1, "unit_price": "1250.00"},
+    {"desc": "Bolt", "qty": 7, "unit_price": "0.10"}
+  ]
+}

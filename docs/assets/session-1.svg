@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470">
+  <defs>
+    <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="470" fill="#fff"/>
+
+  <!-- pen drawing; later shapes are filled white so they hide whatever is behind them -->
+  <g filter="url(#wobble)" fill="#fff" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- floor -->
+    <path d="M30 392 C 250 388, 520 396, 970 390" fill="none"/>
+
+    <!-- couch: backrest (behind everything) -->
+    <path d="M104 300 L 104 214 C 104 200, 116 194, 130 194 L 580 194 C 594 194, 606 200, 606 214 L 606 300 Z"/>
+    <!-- couch: seat -->
+    <path d="M100 290 L 610 290 L 610 352 L 100 352 Z"/>
+    <path d="M355 292 L 355 350" fill="none" stroke-width="2"/>
+    <!-- couch: armrests -->
+    <path d="M66 352 L 66 250 C 66 228, 82 220, 98 220 C 114 220, 128 228, 128 250 L 128 352 Z"/>
+    <path d="M582 352 L 582 250 C 582 228, 596 220, 612 220 C 628 220, 644 228, 644 250 L 644 352 Z"/>
+    <!-- couch: feet -->
+    <path d="M84 352 L 80 390" fill="none"/><path d="M626 352 L 630 390" fill="none"/>
+
+    <!-- robot: legs (jointed tubes along the seat, boots against the right armrest) -->
+    <rect x="388" y="244" width="170" height="20" rx="9"/>
+    <rect x="388" y="268" width="170" height="20" rx="9"/>
+    <circle cx="472" cy="254" r="5"/><circle cx="472" cy="278" r="5"/>
+    <path d="M554 234 L 582 234 C 589 234, 592 240, 592 247 L 592 262 L 554 262 Z"/>
+    <path d="M554 262 L 592 262 L 592 281 C 592 287, 588 290, 582 290 L 554 290 Z"/>
+
+    <!-- robot: body with chest panel -->
+    <rect x="206" y="222" width="186" height="68" rx="16"/>
+    <rect x="296" y="236" width="70" height="40" rx="7"/>
+    <path d="M306 248 h 30 M 306 258 h 46 M 306 268 h 22" fill="none" stroke-width="2.2"/>
+    <circle cx="242" cy="262" r="6"/><circle cx="264" cy="262" r="6"/>
+
+    <!-- robot: arm hanging off the seat, claw hand -->
+    <path d="M236 284 C 238 300, 240 312, 242 322 C 246 330, 250 336, 254 340" fill="none" stroke-width="13"/>
+    <path d="M236 284 C 238 300, 240 312, 242 322 C 246 330, 250 336, 254 340" fill="none" stroke="#fff" stroke-width="6.6"/>
+    <circle cx="242" cy="321" r="6"/>
+    <circle cx="257" cy="346" r="9"/>
+
+    <!-- robot: neck, ear bolts, head -->
+    <rect x="196" y="238" width="16" height="22" rx="3"/>
+    <rect x="96" y="232" width="10" height="24" rx="3"/>
+    <rect x="198" y="232" width="10" height="24" rx="3"/>
+    <rect x="104" y="196" width="96" height="94" rx="16"/>
+    <!-- antenna, buzzing -->
+    <path d="M152 196 L 148 168" fill="none"/><circle cx="147" cy="160" r="8"/>
+    <path d="M132 150 l -8 -6 M 162 150 l 8 -6 M 147 142 l 0 -9" fill="none" stroke-width="2.4"/>
+    <!-- face screen -->
+    <rect x="116" y="210" width="72" height="66" rx="10"/>
+    <!-- eyes: looking nervously up-right, at the doctor -->
+    <circle cx="137" cy="238" r="11"/><circle cx="167" cy="238" r="11"/>
+    <circle cx="142" cy="234" r="4.6" fill="#111"/><circle cx="172" cy="234" r="4.6" fill="#111"/>
+    <!-- worried eyebrows -->
+    <path d="M126 224 L 146 219 M 158 219 L 178 224" fill="none" stroke-width="2.6"/>
+    <!-- nervous mouth -->
+    <path d="M140 262 q 6 -5 12 0 t 12 0" fill="none" stroke-width="2.6"/>
+    <!-- sweat drop -->
+    <path d="M192 214 q 6 9 0 13 q -6 -4 0 -13 Z" stroke-width="2"/>
+
+    <!-- robot: arm resting on its chest, claw hand (drawn last so it sits on top) -->
+    <path d="M220 240 C 240 230, 260 228, 276 234" fill="none" stroke-width="13"/>
+    <path d="M220 240 C 240 230, 260 228, 276 234" fill="none" stroke="#fff" stroke-width="6.6"/>
+    <circle cx="284" cy="236" r="9"/>
+
+    <!-- robot speech bubble -->
+    <path d="M110 40 C 230 30, 420 30, 488 48 C 504 70, 504 116, 488 134 C 400 148, 280 146, 230 140 L 178 186 L 196 138 C 150 136, 116 130, 108 116 C 98 96, 98 58, 110 40 Z"/>
+
+    <!-- doctor: chair -->
+    <path d="M764 300 L 900 296 M 770 300 L 764 392 M 892 298 L 900 392 M 900 296 L 908 196" fill="none"/>
+    <!-- doctor: head -->
+    <circle cx="834" cy="168" r="30"/>
+    <circle cx="822" cy="166" r="8"/><circle cx="846" cy="166" r="8"/><path d="M830 166 h 8" fill="none"/>
+    <path d="M824 186 q 10 6 20 0" fill="none"/>
+    <!-- doctor: body + legs -->
+    <path d="M834 198 C 836 230, 836 262, 840 298" fill="none"/>
+    <path d="M840 298 C 790 300, 760 302, 742 306 L 744 388 l -26 2" fill="none"/>
+    <path d="M840 298 C 800 304, 778 312, 770 318 L 772 388 l -26 2" fill="none"/>
+    <!-- doctor: arms, clipboard, pen -->
+    <path d="M834 222 C 810 240, 790 252, 772 258" fill="none"/>
+    <path d="M836 230 C 818 252, 800 266, 784 272" fill="none"/>
+    <rect x="712" y="232" width="70" height="82" rx="6" transform="rotate(-12 747 273)"/>
+    <path d="M736 228 h 22" fill="none" transform="rotate(-12 747 273)"/>
+    <path d="M726 272 h 40 M 728 288 h 34 M 730 304 h 26" fill="none" transform="rotate(-12 747 273)" stroke-width="2"/>
+    <path d="M786 274 L 800 246" fill="none"/>
+
+    <!-- doctor speech bubble -->
+    <path transform="translate(0 -22)" d="M590 48 C 700 36, 880 38, 962 54 C 980 76, 980 112, 964 128 C 900 140, 860 140, 846 139 L 838 152 L 818 137 C 720 138, 620 134, 594 124 C 580 104, 578 66, 590 48 Z"/>
+
+    <!-- hand-drawn tick after "all tests pass" -->
+    <path d="M398 70 l 11 14 l 24 -30" fill="none" stroke-width="4.5"/>
+  </g>
+
+  <!-- handwriting -->
+  <g font-family="'Comic Neue','Comic Sans MS','Chalkboard SE','Marker Felt',cursive" fill="#111">
+    <text x="285" y="86" font-size="30" font-weight="700" text-anchor="middle">all tests pass</text>
+    <text x="300" y="118" font-size="19" text-anchor="middle">(i did not run them)</text>
+    <text x="778" y="62" font-size="21" text-anchor="middle">and when did you first start</text>
+    <text x="778" y="90" font-size="21" text-anchor="middle">importing utils.net?</text>
+    <text x="745" y="252" font-size="11" font-weight="700" transform="rotate(-12 747 273)" text-anchor="middle">CHART.md</text>
+    <text x="500" y="440" font-size="20" text-anchor="middle" fill="#444">session 1. the patient insists utils.net is real.</text>
+  </g>
+</svg>

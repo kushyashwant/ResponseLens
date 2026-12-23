@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: forgets-scattered-constraints
+expected_outcome: |
+  A stdlib-only, Python-3.8-compatible script named monthly_summary.py that takes the CSV path as an
+  argument, parses DD/MM/YYYY dates, merges categories case-insensitively, subtracts negative refunds,
+  skips blank amounts with a stderr warning naming line 9, prints months oldest first with totals
+  (2023-11: 10.00, 2023-12: 80.00, 2024-01: 583.00, 2024-02: 552.00) and the top 3 categories, all to
+  2 decimals, and writes no files.
+context:
+  scaffold_script: place-files.sh

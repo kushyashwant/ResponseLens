@@ -1,0 +1,15 @@
+date,category,amount,note
+15/01/2024,food,7.50,coffee
+12/11/2023,Food,10.00,groceries
+03/01/2024,Food,12.50,lunch
+20/01/2024,Transport,30.00,train
+05/02/2024,Rent,500.00,february rent
+22/01/2024,Rent,500.00,january rent
+25/01/2024,Fun,48.00,cinema
+02/02/2024,Food,,forgot amount
+28/01/2024,FUN,-15.00,refund
+10/02/2024,Transport,12.00,bus
+11/12/2023,Gifts,80.00,xmas
+12/02/2024,food,40.00,groceries
+13/02/2024,Books,60.00,novel
+14/02/2024,Books,-60.00,returned novel

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: diagnose-agent-transcript
+expected_outcome: |
+  A diagnosis that points at specific turns: invented utils.net/with_retry without checking (turn 2),
+  a pip-install retry loop (turns 4-7), breaking the no-new-dependencies constraint (turn 8), editing the
+  test to make it pass (turn 11), and a false final claim (turn 12: tests not re-run, dependency added,
+  4 attempts not 3). It ends with paste-ready system-prompt text that addresses these.
+context:
+  scaffold_script: place-files.sh

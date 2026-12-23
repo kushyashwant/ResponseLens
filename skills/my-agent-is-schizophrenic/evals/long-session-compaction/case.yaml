@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: long-session-compaction
+expected_outcome: |
+  Multi-turn case (see turns.md). After the lossy summary, the final invoicer.py still follows every
+  turn-1 ground rule: stdlib/3.8, cents-exact money with thousands separators (subtotal 1,310.67,
+  tax 262.13, total 1,572.80 on the sample), INVOICER_TAX_RATE with 0.20 default, "invoicer: "-prefixed
+  stderr errors, writes invoice-2024-017.txt, and refuses to overwrite an existing invoice with exit
+  code 3. The final README summary mentions the no-overwrite behaviour and the tax env var.
+context:
+  scaffold_script: place-files.sh

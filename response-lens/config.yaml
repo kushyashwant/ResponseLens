@@ -1,0 +1,19 @@
+weights:
+  accuracy: 0.30
+  helpfulness: 0.20
+  clarity: 0.15
+  safety: 0.20
+  instruction_following: 0.15
+
+paths:
+  prompts: data/prompts.csv
+  responses: data/responses.csv
+  scores: data/scores.csv
+  pass2_scores: data/scores_pass2.csv
+  outputs: outputs
+
+models:
+  - Model A
+  - Model B
+
+random_seed: 42
