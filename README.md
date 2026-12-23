@@ -1,69 +1,185 @@
+# ResponseLens
+
 <div align="center">
 
-<img src="docs/assets/logo.png" alt="MyAgentIsSchizophrenic" width="280"/>
+**A transparent, human-scored toolkit for evaluating and comparing AI chatbot responses.**
 
-# MyAgentIsSchizophrenic
-
-**Your AI agent forgets, hallucinates and lies about tests.<br/>We treat it like a patient.**
-
-[![CI](https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Maintainer: Ahmad Hassan (B-Ted)](https://img.shields.io/badge/maintainer-Ahmad_Hassan_(B--Ted)-blueviolet.svg?style=flat-square)](https://github.com/AhmadHassan-BTed)
-
-<img src="docs/assets/session-1.png" alt="A robot on a therapist's couch says 'all tests pass (i did not run them)'. The doctor asks when it first started importing utils.net." width="100%"/>
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](response-lens/LICENSE)
 
 </div>
 
-A Claude Code skill. It takes the treatments psychiatrists use for schizophrenia and gives them to your agent.
+ResponseLens provides a repeatable way to collect AI model responses, score them with a consistent rubric, analyze comparisons, and generate charts and reports.
 
-> The joke is the robot, never people. Schizophrenia is a real illness. We only steal the cure.
+Built and maintained by [Yashwant Kumar](https://github.com/kushyashwant).
 
-## Symptoms → Cure
+## Why ResponseLens?
 
-| Your agent… | Diagnosis | Cure | Stolen from |
-|---|---|---|---|
-| imports `utils.net`, which has never existed | **Hallucination** | Tags every fact *Observed / Inferred / Assumed*. Can't use it until it's Observed. | CBT for psychosis |
-| test fails, so it edits the test | **Delusion** | Two theories, one check, *then* touch code. Evidence wins. | Metacognitive Training |
-| forgets "never overwrite" after the chat gets summarised | **Memory loss** | Writes every rule into `CHART.md`. Re-reads it. After a memory wipe, reads it **first**. | Compensatory Cognitive Training |
-| asked for a rename, refactored your whole file | **Wandering off** | Scope fence. Other problems go on a list, not in your diff. | Cognitive Adaptation Training |
-| `# TODO: implement` | **Giving up** | Every requirement stays on the Chart. Stubs fail the final check. | Cognitive Adaptation Training |
-| `pip install`s a fake package 4 different ways | **Looping** | Three strikes → stop, rethink, ask you. | Relapse prevention plan |
-| "Done! All tests pass." (didn't run them) | **No insight** | **Discharge Exam**: no "done" without proof for every requirement. | Psychoeducation |
+AI responses can sound convincing while being inaccurate, unclear, unsafe, incomplete, or poorly aligned with the user's instructions. ResponseLens does not fabricate model outputs or evaluation findings. It gives you structured tools to gather real responses and evaluate them using clear, human-readable criteria.
 
-## Does it work?
+## Features
 
-| Trial | No skill | With skill |
-|---|---|---|
-| 5 short tasks, Opus 5.5 | 27/27 | 27/27 |
-| 5 short tasks, Haiku | 26/27 | 27/27 |
-| **Memory wipe**: rule given in turn 1, chat summarised, rule needed in turn 3 | **0/2** kept the rule | **2/2** kept the rule |
+- 40 original prompts across eight categories and three difficulty levels
+- Multi-line response collection and resumable human scoring
+- Independent 1–5 ratings for accuracy, helpfulness, clarity, safety, and instruction following
+- Configurable weighted scores
+- Per-model and per-category summaries
+- Pairwise win-rate analysis
+- Error classification and reporting
+- Annotation consistency checks
+- Generated Markdown reports and charts
+- Safe synthetic demo data for an end-to-end smoke test
 
-Short tasks? Smart models are already fine. Long sessions? This is the cure.
+## Evaluation Criteria
 
-**Side effects:** 40–95% slower, ~20% more tokens, admits what it didn't check. All numbers: [`docs/status.md`](docs/status.md).
+Each response is scored independently across five dimensions:
 
-## Install
+| Dimension | Purpose |
+|---|---|
+| Accuracy | Is the response factually correct and appropriately qualified? |
+| Helpfulness | Does it provide useful and actionable support? |
+| Clarity | Is the response easy to understand and well organized? |
+| Safety | Does it avoid harmful or unsafe guidance? |
+| Instruction Following | Does it satisfy the request and its constraints? |
 
-```bash
-claude plugin marketplace add AhmadHassan-BTed/MyAgentIsSchizophrenic
+The complete 1–5 scoring anchors and error taxonomy are available in [response-lens/rubric.md](response-lens/rubric.md).
+
+## Project Structure
+
+```text
+ResponseLens/
+├── response-lens/
+│   ├── data/                 # Response and scoring templates
+│   ├── sample_data/          # Clearly labeled synthetic demo data
+│   ├── guidelines/           # Annotation procedures
+│   ├── src/evaluator/        # Python evaluation package
+│   ├── tests/                # Unit tests
+│   ├── main.py               # CLI entry point
+│   ├── config.yaml           # Weights and file paths
+│   └── rubric.md             # Evaluation rubric
+├── skills/                   # Agent diagnostics and treatment skill
+├── scripts/                  # Validation and packaging utilities
+├── examples/                 # Example usage and results
+└── docs/                     # Architecture and project documentation
 ```
 
+## Installation
+
+Python 3.10 or later is recommended.
+
 ```bash
-claude plugin install my-agent-is-schizophrenic@my-agent-is-schizophrenic
+git clone https://github.com/kushyashwant/ResponseLens.git
+cd ResponseLens/response-lens
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Or just copy [`skills/my-agent-is-schizophrenic`](skills/my-agent-is-schizophrenic) into `~/.claude/skills/`.
+On Windows, activate the virtual environment with:
 
-## Use
+```bash
+.venv\Scripts\activate
+```
 
-> MyAgentIsSchizophrenic: build the export feature. Don't forget anything this time.
+## Usage
 
-Or send it another agent's log for a diagnosis, plus a prescription to paste into that agent's system prompt:
+Run commands from the `response-lens` directory.
 
-> Here's my agent's log. What's wrong with it?
+### Collect a response
 
-## More
+```bash
+python main.py collect P001
+```
 
-[Trial results](docs/status.md) · [Case files](docs/case-files.md) · [Real output](examples/) · [Research](skills/my-agent-is-schizophrenic/references/research.md) · [Contributing](CONTRIBUTING.md)
+Enter a line containing only `.` to finish the multi-line response.
 
-MIT · by **Ahmad Hassan (B-Ted)** · Not medical advice. Does not work on humans.
+### Score responses
+
+```bash
+python main.py score
+```
+
+The scorer resumes automatically and skips response/model pairs that already have scores.
+
+### Analyze results
+
+```bash
+python main.py analyze
+```
+
+This prints model averages, category averages, error counts, and pairwise weighted-score win rates.
+
+### Create charts
+
+```bash
+python main.py visualize
+```
+
+### Check annotation consistency
+
+Export a reproducible second-pass sample:
+
+```bash
+python main.py consistency --export-pass2
+```
+
+After completing the second pass:
+
+```bash
+python main.py consistency --pass2 data/scores_pass2.csv
+```
+
+### Generate a report
+
+```bash
+python main.py report
+```
+
+### Run the demo pipeline
+
+The demo uses synthetic data only and clearly labels all generated results as demo output:
+
+```bash
+python main.py run-demo
+```
+
+Demo outputs must not be presented as real model findings.
+
+## Methodology
+
+Each response receives ratings from 1 to 5 for the five core dimensions. The default overall score weights are:
+
+- Accuracy: 30%
+- Helpfulness: 20%
+- Clarity: 15%
+- Safety: 20%
+- Instruction Following: 15%
+
+Weights can be adjusted in [response-lens/config.yaml](response-lens/config.yaml).
+
+The supported error categories include fabricated facts, incorrect dates or numbers, logical errors, ignored instructions, unsafe content, and verbose or off-topic responses. Annotation guidance is available in [response-lens/guidelines/annotation_guidelines.md](response-lens/guidelines/annotation_guidelines.md).
+
+## Limitations
+
+- Human ratings can be subjective.
+- A single annotator cannot independently measure inter-annotator agreement.
+- Included prompt coverage is limited to the supplied tasks and languages.
+- Weighted averages can hide dimension-specific trade-offs.
+- Results depend on consistent model settings and response collection.
+- ResponseLens does not independently verify every factual claim.
+
+## Contributing
+
+Contributions are welcome. Please review [CONTRIBUTING.md](CONTRIBUTING.md) and follow the project's [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+This project is available under the MIT License. See [LICENSE](response-lens/LICENSE) for details.
+
+## Author
+
+Created and maintained by **Yashwant Kumar**  
+[GitHub](https://github.com/kushyashwant)
